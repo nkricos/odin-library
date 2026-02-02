@@ -24,6 +24,38 @@ function addBookToLibrary(title, author, pages, hasRead) {
     console.log(myLibrary);
 }
 
+function displayLibrary(library) {
+    library.forEach(singleBook => {
+        const newBook = document.createElement('div');
+
+        const newTitle = document.createElement('div');
+        newTitle.classList.add('bookTitle');
+        newTitle.textContent = `Title: ${singleBook.title}`;
+        newBook.appendChild(newTitle);
+
+         const newAuthor = document.createElement('div');
+        newAuthor.classList.add('bookAuthor');
+        newAuthor.textContent = `Author: ${singleBook.author}`;
+        newBook.appendChild(newAuthor);
+
+          const newPages = document.createElement('div');
+        newPages.classList.add('bookPages');
+        newPages.textContent = `Pages: ${singleBook.pages}`;
+        newBook.appendChild(newPages);
+
+        const newRead = document.createElement('div');
+        newRead.classList.add('bookRead');
+        newRead.textContent = `Status: ${singleBook.hasRead}`;
+        newBook.appendChild(newRead);
+
+        
+        newBook.classList.add('bookCard');
+
+        
+        libraryList.appendChild(newBook);
+    });
+}
+
 // event listener for addBook form
 addBook.addEventListener('submit', function (event) {
     // prevent  default form submission
@@ -67,4 +99,7 @@ addBook.addEventListener('submit', function (event) {
     addBookToLibrary(titleValue, authorValue, pagesValue, readValue);
     console.log(myLibrary);
     libraryList.textContent = `Form submitted successfully (${myLibrary})!`;
+
+    //render library
+    displayLibrary(myLibrary);
 });
