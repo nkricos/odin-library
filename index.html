@@ -4,11 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <title>odin-library</title>
-    <script src="script.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <h1>odin-library</h1>
+    <h2>add a book to library</h2>
+    <form action="" id="addBook">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title">
+        <label for="author">Author:</label>
+        <input type="text" id="author" name="author">
+        <label for="pages">Pages:</label>
+        <input type="number" id="pages" name="pages">
+        
+        <label for="read">Read</label>
+        <input type="radio" name="read" id="read" value="hasRead">
+        <label for="unread">Not read</label>
+        <input type="radio" name="read" id="notRead" value="notRead">
+        
+        <button type="submit">Submit</button>
+    </form>
+    <h2>my library</h2>
+    <div id="libraryList"></div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
