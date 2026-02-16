@@ -17,7 +17,23 @@ function Book(title, author, pages, hasRead) {
     return (this.id, this.title, this.author, this.pages, this.hasRead);
 }
 
-Book.prototype.toggleRead - function() {};
+//WORKING HERE
+
+Book.prototype.toggleRead = function(bookId) {
+   
+    if (this.hasRead === 'hasRead') {
+        this.hasRead = 'notRead';
+        
+    }  else {
+            this.hasRead = 'hasRead';
+        }
+        displayLibrary(myLibrary);
+};
+
+function toggleReadStatus() {
+    return this.toggleRead;
+}
+
 
 function addBookToLibrary(title, author, pages, hasRead) {
 
@@ -68,7 +84,16 @@ function displayLibrary(library) {
             removeBookFromLibrary(singleBook.id);
         });
 
+         const toggleReadStatus = document.createElement('button');
+        toggleReadStatus.textContent = "Toggle";
+        toggleReadStatus.type = "button";
+        
+        toggleReadStatus.addEventListener("click", function () {
+            singleBook.toggleRead(singleBook.id);
+        });
+
         newBook.appendChild(deleteBook);
+        newBook.appendChild(toggleReadStatus);
 
 
         newBook.classList.add('bookCard');
