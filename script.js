@@ -17,6 +17,8 @@ function Book(title, author, pages, hasRead) {
     return (this.id, this.title, this.author, this.pages, this.hasRead);
 }
 
+Book.prototype.toggleRead - function() {};
+
 function addBookToLibrary(title, author, pages, hasRead) {
 
     const newBook = new Book(title, author, pages, hasRead);
@@ -24,7 +26,16 @@ function addBookToLibrary(title, author, pages, hasRead) {
     console.log(myLibrary);
 }
 
+function removeBookFromLibrary(bookId) {
+    const bookToRemove = bookId;
+    const index = myLibrary.findIndex(item => item.id === bookToRemove);
+    myLibrary.splice(index, 1);
+    displayLibrary(myLibrary);
+    console.log(myLibrary);
+}
+
 function displayLibrary(library) {
+    libraryList.replaceChildren();
     library.forEach(singleBook => {
         const newBook = document.createElement('div');
 
@@ -33,12 +44,12 @@ function displayLibrary(library) {
         newTitle.textContent = `Title: ${singleBook.title}`;
         newBook.appendChild(newTitle);
 
-         const newAuthor = document.createElement('div');
+        const newAuthor = document.createElement('div');
         newAuthor.classList.add('bookAuthor');
         newAuthor.textContent = `Author: ${singleBook.author}`;
         newBook.appendChild(newAuthor);
 
-          const newPages = document.createElement('div');
+        const newPages = document.createElement('div');
         newPages.classList.add('bookPages');
         newPages.textContent = `Pages: ${singleBook.pages}`;
         newBook.appendChild(newPages);
@@ -48,10 +59,23 @@ function displayLibrary(library) {
         newRead.textContent = `Status: ${singleBook.hasRead}`;
         newBook.appendChild(newRead);
 
-        
+        const deleteBook = document.createElement('button');
+        deleteBook.textContent = "Delete";
+        deleteBook.type = "button";
+        //add dataset for unique id
+        deleteBook.dataset.bookId = singleBook.id;
+        deleteBook.addEventListener("click", function () {
+            removeBookFromLibrary(singleBook.id);
+        });
+
+        newBook.appendChild(deleteBook);
+
+
         newBook.classList.add('bookCard');
 
-        
+
+
+
         libraryList.appendChild(newBook);
     });
 }

@@ -1,3 +1,16 @@
 h1 {
     color: red;
 }
+
+#libraryList {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.bookCard {
+    flex: 1;
+    border: 1px solid black;
+    padding: 0.5em;
+    margin: 0,5em;
+}
